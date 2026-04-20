@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GPS Intelligent – AI Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside id="sidebar">
+  <div id="logo">
+    <span class="logo-icon">◈</span>
+    <span>GPS <em>intelligent</em></span>
+  </div>
+
+  <!-- Search -->
+  <div class="panel" id="search-panel">
+    <label class="panel-label">FROM</label>
+    <div class="input-row">
+      <span class="input-icon">◉</span>
+      <input id="inputFrom" type="text" placeholder="Type your location…" oninput="onFromInput()" />
+    </div>
+    <div class="divider-line"></div>
+    <label class="panel-label">TO</label>
+    <div class="input-row">
+      <span class="input-icon">◎</span>
+      <input id="inputDest" type="text" placeholder="Enter destination…"/>
+    </div>
+    <button id="btnRoute" class="btn-primary">
+      <span>Calculate Route</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Alerts -->
+  <div class="panel" id="alerts-panel">
+    <div class="panel-header">
+      <span class="panel-label">LIVE ALERTS</span>
+      <span id="alert-count" class="badge">0</span>
+    </div>
+    <div id="alert-list">
+      <p class="empty-hint">No alerts on your route.</p>
+    </div>
+  </div>
+
+  <!-- Route Info -->
+  <div class="panel" id="route-info" style="display:none">
+    <div class="panel-label">ROUTE SUMMARY</div>
+    <div id="route-stats">
+      <div class="stat"><span id="stat-dist">—</span><small>distance</small></div>
+      <div class="stat"><span id="stat-time">—</span><small>est. time</small></div>
+      <div class="stat"><span id="stat-status">—</span><small>road status</small></div>
+    </div>
+    <button id="btnAltRoute" class="btn-secondary" style="display:none">
+      ⟳ Show Alternative Route
+    </button>
+  </div>
+
+  <!-- Report -->
+  <div class="panel" id="report-panel">
+    <div class="panel-label">REPORT AN INCIDENT</div>
+    <div id="report-btns">
+      <button class="report-btn" data-type="accident">💥 Accident</button>
+      <button class="report-btn" data-type="traffic">🚦 Traffic</button>
+      <button class="report-btn" data-type="roadblock">🚧 Roadblock</button>
+      <button class="report-btn" data-type="hazard">⚠️ Hazard</button>
+    </div>
+    <p class="report-hint">Click a type, then click on the map.</p>
+  </div>
+
+  <!-- My location button -->
+  <button id="btnMyLoc" class="btn-ghost">⊕ Center My Location</button>
+</aside>
+
+<!-- ===== MAP ===== -->
+<div id="map"></div>
+
+<!-- ===== AI CHAT BUTTON ===== -->
+<button id="btnAI" title="Ask AI Navigator">
+  <span class="ai-icon">✦</span>
+  <span class="ai-label">AI Navigator</span>
+</button>
+
+<!-- ===== AI CHAT PANEL ===== -->
+<div id="ai-panel" class="hidden">
+  <div id="ai-header">
+    <span>✦ AI Navigator</span>
+    <button id="btnCloseAI">✕</button>
+  </div>
+  <div id="ai-messages">
+    <div class="msg ai-msg">
+      Hello! I'm your AI navigator. I can help you find the best routes, warn you about road conditions, and answer any navigation questions. How can I help?
+    </div>
+  </div>
+  <div id="ai-input-row">
+    <input id="aiInput" type="text" placeholder="Ask me anything about your route…"/>
+    <button id="btnSendAI">➤</button>
+  </div>
+</div>
+
+
+<!-- ===== LOCATION MODAL ===== -->
+<div id="location-modal" style="display:none">
+  <div id="location-modal-box">
+    <div id="location-modal-title">📍 Set Your Location</div>
+    <p class="location-modal-hint">GPS access was blocked. Choose how to set your starting point:</p>
+    <div id="location-modal-search">
+      <input id="manualLocInput" type="text" placeholder="Type your city or address…"/>
+      <button onclick="searchManualLocation()">Search</button>
+    </div>
+    <div id="location-modal-divider">— or —</div>
+    <button id="btnClickMap" onclick="enableMapClickLocation()">🗺️ Click on the Map to Set Location</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
